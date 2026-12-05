@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  name         String
+  slug         String         @unique
+  availability Availability[]
+  bookings     Booking[]
+  createdAt    DateTime       @default(now())
+}
+
+model Availability {
+  id        String @id @default(uuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dayOfWeek Int // 0 = Söndag, 1 = Måndag ... 6 = Lördag
+  startTime String // T.ex. "09:00"
+  endTime   String // T.ex. "17:00"
+
+  @@unique([userId, dayOfWeek])
+}
+
+model Booking {
+  id         String        @id @default(uuid())
+  userId     String
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guestName  String
+  guestEmail String
+  startTime  DateTime
+  endTime    DateTime
+  status     BookingStatus @default(CONFIRMED)
+  createdAt  DateTime      @default(now())
+
+  @@unique([userId, startTime])
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
