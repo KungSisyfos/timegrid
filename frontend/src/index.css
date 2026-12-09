@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "react-day-picker/style.css";
+
+@theme {
+  --color-midnight: #001621;
+  --color-midnight-card: #062230;
+  --color-volcanic: #ff4103;
+  --color-cream: #f8ffd3;
+
+  --color-success: ##add794;
+  --color-danger: #b31919;
+}
+
+.rdp-root {
+  --rdp-accent-color: #ff4103;
+  --rdp-accent-background-color: #ff4103;
+  --rdp-selected-color: #001621;
+  --rdp-day_button-border-radius: 0.5rem;
+}
