@@ -1148,6 +1148,7 @@ export namespace Prisma {
     name: string | null
     slug: string | null
     createdAt: Date | null
+    passwordHash: string | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -1156,6 +1157,7 @@ export namespace Prisma {
     name: string | null
     slug: string | null
     createdAt: Date | null
+    passwordHash: string | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -1164,6 +1166,7 @@ export namespace Prisma {
     name: number
     slug: number
     createdAt: number
+    passwordHash: number
     _all: number
   }
 
@@ -1174,6 +1177,7 @@ export namespace Prisma {
     name?: true
     slug?: true
     createdAt?: true
+    passwordHash?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -1182,6 +1186,7 @@ export namespace Prisma {
     name?: true
     slug?: true
     createdAt?: true
+    passwordHash?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -1190,6 +1195,7 @@ export namespace Prisma {
     name?: true
     slug?: true
     createdAt?: true
+    passwordHash?: true
     _all?: true
   }
 
@@ -1271,6 +1277,7 @@ export namespace Prisma {
     name: string
     slug: string
     createdAt: Date
+    passwordHash: string
     _count: UserCountAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
@@ -1296,6 +1303,7 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     createdAt?: boolean
+    passwordHash?: boolean
     availability?: boolean | User$availabilityArgs<ExtArgs>
     bookings?: boolean | User$bookingsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1307,6 +1315,7 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     createdAt?: boolean
+    passwordHash?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1315,6 +1324,7 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     createdAt?: boolean
+    passwordHash?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -1323,9 +1333,10 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     createdAt?: boolean
+    passwordHash?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "slug" | "createdAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "slug" | "createdAt" | "passwordHash", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     availability?: boolean | User$availabilityArgs<ExtArgs>
     bookings?: boolean | User$bookingsArgs<ExtArgs>
@@ -1346,6 +1357,7 @@ export namespace Prisma {
       name: string
       slug: string
       createdAt: Date
+      passwordHash: string
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -1776,6 +1788,7 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly slug: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
+    readonly passwordHash: FieldRef<"User", 'String'>
   }
     
 
@@ -4453,7 +4466,8 @@ export namespace Prisma {
     email: 'email',
     name: 'name',
     slug: 'slug',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    passwordHash: 'passwordHash'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -4587,6 +4601,7 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     slug?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
+    passwordHash?: StringFilter<"User"> | string
     availability?: AvailabilityListRelationFilter
     bookings?: BookingListRelationFilter
   }
@@ -4597,6 +4612,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
+    passwordHash?: SortOrder
     availability?: AvailabilityOrderByRelationAggregateInput
     bookings?: BookingOrderByRelationAggregateInput
   }
@@ -4610,6 +4626,7 @@ export namespace Prisma {
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
+    passwordHash?: StringFilter<"User"> | string
     availability?: AvailabilityListRelationFilter
     bookings?: BookingListRelationFilter
   }, "id" | "email" | "slug">
@@ -4620,6 +4637,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
+    passwordHash?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
@@ -4634,6 +4652,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"User"> | string
     slug?: StringWithAggregatesFilter<"User"> | string
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    passwordHash?: StringWithAggregatesFilter<"User"> | string
   }
 
   export type AvailabilityWhereInput = {
@@ -4771,6 +4790,7 @@ export namespace Prisma {
     name: string
     slug: string
     createdAt?: Date | string
+    passwordHash?: string
     availability?: AvailabilityCreateNestedManyWithoutUserInput
     bookings?: BookingCreateNestedManyWithoutUserInput
   }
@@ -4781,6 +4801,7 @@ export namespace Prisma {
     name: string
     slug: string
     createdAt?: Date | string
+    passwordHash?: string
     availability?: AvailabilityUncheckedCreateNestedManyWithoutUserInput
     bookings?: BookingUncheckedCreateNestedManyWithoutUserInput
   }
@@ -4791,6 +4812,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
     availability?: AvailabilityUpdateManyWithoutUserNestedInput
     bookings?: BookingUpdateManyWithoutUserNestedInput
   }
@@ -4801,6 +4823,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
     availability?: AvailabilityUncheckedUpdateManyWithoutUserNestedInput
     bookings?: BookingUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -4811,6 +4834,7 @@ export namespace Prisma {
     name: string
     slug: string
     createdAt?: Date | string
+    passwordHash?: string
   }
 
   export type UserUpdateManyMutationInput = {
@@ -4819,6 +4843,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -4827,6 +4852,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
   }
 
   export type AvailabilityCreateInput = {
@@ -5012,6 +5038,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
+    passwordHash?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -5020,6 +5047,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
+    passwordHash?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -5028,6 +5056,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
+    passwordHash?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -5546,6 +5575,7 @@ export namespace Prisma {
     name: string
     slug: string
     createdAt?: Date | string
+    passwordHash?: string
     bookings?: BookingCreateNestedManyWithoutUserInput
   }
 
@@ -5555,6 +5585,7 @@ export namespace Prisma {
     name: string
     slug: string
     createdAt?: Date | string
+    passwordHash?: string
     bookings?: BookingUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -5580,6 +5611,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
     bookings?: BookingUpdateManyWithoutUserNestedInput
   }
 
@@ -5589,6 +5621,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
     bookings?: BookingUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -5598,6 +5631,7 @@ export namespace Prisma {
     name: string
     slug: string
     createdAt?: Date | string
+    passwordHash?: string
     availability?: AvailabilityCreateNestedManyWithoutUserInput
   }
 
@@ -5607,6 +5641,7 @@ export namespace Prisma {
     name: string
     slug: string
     createdAt?: Date | string
+    passwordHash?: string
     availability?: AvailabilityUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -5632,6 +5667,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
     availability?: AvailabilityUpdateManyWithoutUserNestedInput
   }
 
@@ -5641,6 +5677,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
     availability?: AvailabilityUncheckedUpdateManyWithoutUserNestedInput
   }
 

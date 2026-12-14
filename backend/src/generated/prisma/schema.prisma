@@ -15,6 +15,7 @@ model User {
   availability Availability[]
   bookings     Booking[]
   createdAt    DateTime       @default(now())
+  passwordHash String         @default("")
 }
 
 model Availability {

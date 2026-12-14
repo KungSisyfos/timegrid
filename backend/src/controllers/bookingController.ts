@@ -36,8 +36,7 @@ export async function createBooking(req: Request, res: Response) {
 
   if (!parsedBooking.success) {
     const { fieldErrors } = z.flattenError(parsedBooking.error);
-    res.status(400).json({ errors: fieldErrors });
-    return;
+    return res.status(400).json({ errors: fieldErrors });
   }
 
   const { guestName, guestEmail, slug, startTime } = parsedBooking.data;
@@ -45,8 +44,7 @@ export async function createBooking(req: Request, res: Response) {
   try {
     const user = await prisma.user.findUnique({ where: { slug } });
     if (user === null) {
-      res.status(404).json({ error: "User not found" });
-      return;
+      return res.status(404).json({ error: "User not found" });
     }
 
     const start = new Date(startTime);
@@ -68,8 +66,9 @@ export async function createBooking(req: Request, res: Response) {
       err instanceof Prisma.PrismaClientKnownRequestError &&
       err.code === "P2002"
     ) {
-      res.status(409).json({ error: "This time slot is already booked" });
-      return;
+      return res
+        .status(409)
+        .json({ error: "This time slot is already booked" });
     }
     res.status(500).json({ error: "Internal server error" });
     console.error(err);
@@ -84,8 +83,7 @@ export async function getAvailableSlots(req: Request, res: Response) {
 
   if (!parsed.success) {
     const { fieldErrors } = z.flattenError(parsed.error);
-    res.status(400).json({ errors: fieldErrors });
-    return;
+    return res.status(400).json({ errors: fieldErrors });
   }
 
   const { slug, date } = parsed.data;
@@ -93,8 +91,7 @@ export async function getAvailableSlots(req: Request, res: Response) {
   try {
     const user = await prisma.user.findUnique({ where: { slug } });
     if (user === null) {
-      res.status(404).json({ error: "User not found" });
-      return;
+      return res.status(404).json({ error: "User not found" });
     }
 
     const dayOfWeek = new Date(date).getUTCDay();
@@ -109,8 +106,7 @@ export async function getAvailableSlots(req: Request, res: Response) {
     });
 
     if (availability === null) {
-      res.status(200).json([]);
-      return;
+      return res.status(200).json([]);
     }
 
     const bookings = await prisma.booking.findMany({
