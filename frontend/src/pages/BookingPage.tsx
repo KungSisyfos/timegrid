@@ -100,7 +100,7 @@ export const BookingPage = () => {
     };
   }, [selectedDate, slug]);
   return (
-    <div className=" items-center bg-midnight text-cream ">
+    <div className="min-h-screen items-center bg-midnight text-cream ">
       <div className="max-w-3xl lg:flex-row mx-auto">
         <form onSubmit={handleBooking} className="px-5 pb-5">
           <div className="flex flex-col md:flex-row gap-6 items-center lg:items-start">
