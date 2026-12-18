@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { BookingPage } from "./pages/BookingPage";
 import { LoginPage } from "./pages/LoginPage";
-import AdminPage from "./pages/AdminPage";
-import HomePage from "./pages/HomePage";
 import { ProtectedRoutes } from "./components/ProtectedRoutes";
+import { HomePage } from "./pages/HomePage";
+import { AdminPage } from "./pages/AdminPage";
 
 function App() {
   return (

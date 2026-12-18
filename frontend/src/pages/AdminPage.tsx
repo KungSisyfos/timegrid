@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { AvailabilityForm } from "../components/admin/AvailabilityForm";
 
 interface Booking {
   id: string;
@@ -12,7 +13,7 @@ interface Booking {
 
 const url = import.meta.env.VITE_API_URL;
 
-const AdminPage = () => {
+export const AdminPage = () => {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -139,8 +140,9 @@ const AdminPage = () => {
           ))}
         </div>
       </section>
+      <section>
+        <AvailabilityForm />
+      </section>
     </>
   );
 };
-
-export default AdminPage;
