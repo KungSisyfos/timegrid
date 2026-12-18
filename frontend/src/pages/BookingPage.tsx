@@ -52,9 +52,9 @@ export const BookingPage = () => {
           prev.filter((slot) => slot !== selectedSlot),
         );
       }
-    } catch (error) {
-      if (error instanceof Error) {
-        setError(error.message);
+    } catch (err) {
+      if (err instanceof Error) {
+        setError(err.message);
         setBookingSuccess(false);
       }
     }
