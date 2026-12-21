@@ -4,10 +4,12 @@ import { LoginPage } from "./pages/LoginPage";
 import { ProtectedRoutes } from "./components/ProtectedRoutes";
 import { HomePage } from "./pages/HomePage";
 import { AdminPage } from "./pages/AdminPage";
+import { NavBar } from "./components/NavBar";
 
 function App() {
   return (
     <BrowserRouter>
+      <NavBar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />

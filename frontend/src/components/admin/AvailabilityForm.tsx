@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { authFetch } from "../../lib/api";
 
 interface AvailabilitySlot {
   dayOfWeek: number;
@@ -89,18 +90,11 @@ export const AvailabilityForm = () => {
   }
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-
     async function getAvailability() {
       setLoading(true);
       setError(null);
       try {
-        const response = await fetch(`${url}/api/admin/availability`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        });
+        const response = await authFetch(`/api/admin/availability`);
 
         if (!response.ok) {
           throw new Error(`Response status: ${response.status}`);
@@ -123,6 +117,7 @@ export const AvailabilityForm = () => {
 
   return (
     <>
+      <h2 className="text-xl font-semibold mb-4">Weekly Hours</h2>
       {loading && <p>Loading schedule...</p>}
       {error && <p className="text-danger">{error}</p>}
       {saveSuccess && <p className="text-success">Schedule saved!</p>}
@@ -133,13 +128,16 @@ export const AvailabilityForm = () => {
           );
 
           return (
-            <div key={dayOfWeek}>
+            <div
+              key={dayOfWeek}
+              className="flex items-center justify-between p-4 bg-midnight rounded-lg border border-slate-700 mb-3"
+            >
               <label>
                 <input
                   type="checkbox"
                   checked={Boolean(activeSlot)}
                   onChange={() => handleToggleDay(dayOfWeek)}
-                />
+                />{" "}
                 {label}
               </label>
 
@@ -151,14 +149,16 @@ export const AvailabilityForm = () => {
                     onChange={(e) =>
                       handleTimeChange(dayOfWeek, "startTime", e.target.value)
                     }
+                    className="bg-midnight-card border border-slate-600 rounded px-2 py-1 text-cream"
                   />
-                  <span>-</span>
+                  <span> </span>
                   <input
                     type="time"
                     value={activeSlot.endTime}
                     onChange={(e) =>
                       handleTimeChange(dayOfWeek, "endTime", e.target.value)
                     }
+                    className="bg-midnight-card border border-slate-600 rounded px-2 py-1 text-cream"
                   />
                 </div>
               )}
@@ -166,7 +166,12 @@ export const AvailabilityForm = () => {
           );
         })}
 
-        <button type="submit">{saving ? "Saving... " : "Save Changes"}</button>
+        <button
+          type="submit"
+          className="w-full mt-4 border border-slate-600 rounded-md py-2 hover:border-volcanic hover:text-volcanic cursor-pointer"
+        >
+          {saving ? "Saving... " : "Save Changes"}
+        </button>
       </form>
     </>
   );

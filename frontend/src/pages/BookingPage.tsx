@@ -170,7 +170,7 @@ export const BookingPage = () => {
                     />
                   </div>
                 </div>
-              )}
+              )}{" "}
               <button
                 type="submit"
                 className="bg-midnight-card p-2 border rounded hover:border-volcanic"
